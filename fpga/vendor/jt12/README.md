@@ -1,8 +1,8 @@
 # jotego's JT12 (YM2203 as jt03)
 
 The files under `hdl/` are copied from [jotego/jt12](https://github.com/jotego/jt12) at commit
-`efa4068a12c9771643fb98bcaaea58c860f5b000` (11 October 2026), folder `hdl/`, with its
-subfolder `adpcm/`. jtcores `548b87b` still pulls in the older `dc9be7c` as its submodule
+`aad286de1a7c84f4d19b662b26934b736777b693` (24 November 2026), folder `hdl/`, with its
+subfolder `adpcm/`. That is the commit jtcores `f81818b` pulls in as its submodule
 `modules/jt12`. 1943 and Ghosts'n Goblins each have two YM2203 on their sound board, which
 `jtgng_sound.v` instantiates as `jt03`. Only the files `jt03` needs are copied. `LICENSE` is the
 license file of the repository. The SSG part of each YM2203 is jt49, see `../jt49/README.md`.
@@ -19,7 +19,7 @@ To check the copy:
 
 ```sh
 git clone https://github.com/jotego/jt12.git /tmp/jt12
-git -C /tmp/jt12 checkout efa4068a12c9771643fb98bcaaea58c860f5b000
+git -C /tmp/jt12 checkout aad286de1a7c84f4d19b662b26934b736777b693
 cd fpga/vendor/jt12
 for f in LICENSE $(find hdl -type f); do cmp -s "$f" "/tmp/jt12/$f" || echo "differs: $f"; done
 ```

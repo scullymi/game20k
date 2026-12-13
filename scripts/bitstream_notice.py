@@ -251,7 +251,7 @@ COMPONENTS = [
     {
         "name": "JT12 by Jose Tejada Gomez (jotego)",
         "short": "GPL-3.0-or-later",
-        "url": "https://github.com/jotego/jt12 at efa4068, folder hdl",
+        "url": "https://github.com/jotego/jt12 at aad286d, folder hdl",
         "match": r"^fpga/vendor/jt12/hdl/(adpcm/(jt10_adpcm|jt10_adpcm_acc|jt10_adpcm_cnt|"
                  r"jt10_adpcm_div|jt10_adpcm_drvA|jt10_adpcm_drvB|jt10_adpcm_gain|jt10_adpcma_lut|"
                  r"jt10_adpcmb|jt10_adpcmb_cnt|jt10_adpcmb_gain|jt10_adpcmb_interpol)|jt03|jt03_acc|"

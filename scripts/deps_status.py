@@ -62,7 +62,7 @@ VENDORED = [
      'fpga/vendor/jtcores/modules/jtframe/hdl/cpu/mc6809i_LICENSE.md',
      'documentation/LICENSE.md', (), ()),
     # jt49: the submodule commit, the copy in fpga/vendor/jt49
-    ('jt12', 'jotego/jt12', 'efa4068', 'eebba1d', 'fpga/vendor/jt12/hdl', 'hdl', (),
+    ('jt12', 'jotego/jt12', 'aad286d', 'aad286d', 'fpga/vendor/jt12/hdl', 'hdl', (),
      ('jt49',)),
     ('jt49', 'jotego/jt49', '947e2e1', '947e2e1', 'fpga/vendor/jt49/hdl', 'hdl', (), ()),
     ('jtopl', 'jotego/jtopl', '7ac0c81', '7ac0c81', 'fpga/vendor/jtopl/hdl', 'hdl', (), ()),
