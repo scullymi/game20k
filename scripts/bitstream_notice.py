@@ -289,7 +289,7 @@ COMPONENTS = [
     {
         "name": "JTOPL by Jose Tejada Gomez (jotego)",
         "short": "GPL-3.0-or-later",
-        "url": "https://github.com/jotego/jtopl at 7ac0c81, folder hdl",
+        "url": "https://github.com/jotego/jtopl at da13e94, folder hdl",
         "match": r"^fpga/vendor/jtopl/hdl/(jt2413|jtopl_acc|jtopl_div|jtopl_eg|"
                  r"jtopl_eg_cnt|jtopl_eg_comb|jtopl_eg_ctrl|jtopl_eg_final|jtopl_eg_pure|"
                  r"jtopl_eg_step|jtopl_exprom|jtopl_lfo|jtopl_logsin|jtopl_noise|jtopl_op|jtopl_pg|"
