@@ -46,6 +46,7 @@ def make_build(root: Path) -> build.Build:
             config.Clock("clk_pixel", 74_250_000, net="clk_pixel"),
             config.Clock("clk_core", None, net="clk_core"),
         ],
+        ["PLATFORM_PART"],
     )
     core = config.Core(root / "fpga" / "c", "c", root, 37_125_000, [], [])
     project = config.Project(root, "p", board, [core.folder])
@@ -67,9 +68,11 @@ class ClockTest(unittest.TestCase):
 
 
 class SlangArgsTest(unittest.TestCase):
-    def test_board_defines(self) -> None:
+    def test_platform_and_board_defines(self) -> None:
         args = build.slang_args(make_build(Path("/r")), [], Path("/r/prims.v"))
-        self.assertIn(["-D", "BOARD_PORTS"], [args[i : i + 2] for i in range(len(args))])
+        pairs = [args[i : i + 2] for i in range(len(args))]
+        self.assertIn(["-D", "PLATFORM_PART"], pairs)
+        self.assertIn(["-D", "BOARD_PORTS"], pairs)
 
 
 class ShellLineTest(unittest.TestCase):

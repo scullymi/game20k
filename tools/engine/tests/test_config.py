@@ -199,6 +199,16 @@ class PlatformTest(unittest.TestCase):
         platform = config.load_platform(write(self.dir, "platform.toml", PLATFORM))
         self.assertEqual(platform.top, "game20k_top")
         self.assertEqual([c.hz for c in platform.clocks], [74_250_000, None])
+        self.assertEqual(platform.defines, [])
+
+    def test_defines(self) -> None:
+        text = PLATFORM.replace('top = "game20k_top"', 'top = "game20k_top"\n    defines = ["X_PART"]')
+        platform = config.load_platform(write(self.dir, "platform.toml", text))
+        self.assertEqual(platform.defines, ["X_PART"])
+        text = PLATFORM.replace('top = "game20k_top"', 'top = "game20k_top"\n    defines = ["X=1"]')
+        with self.assertRaises(config.ConfigError) as err:
+            config.load_platform(write(self.dir, "platform.toml", text))
+        self.assertIn("platform.defines", str(err.exception))
 
     def test_include_dirs_core_first(self) -> None:
         core = config.load_core(write(self.dir, "pang_hdmi/core.toml", CORE))
