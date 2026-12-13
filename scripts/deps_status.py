@@ -66,7 +66,7 @@ VENDORED = [
      ('jt49',)),
     ('jt49', 'jotego/jt49', '947e2e1', '947e2e1', 'fpga/vendor/jt49/hdl', 'hdl', (), ()),
     ('jtopl', 'jotego/jtopl', 'da13e94', 'da13e94', 'fpga/vendor/jtopl/hdl', 'hdl', (), ()),
-    ('jt6295', 'jotego/jt6295', '7d76b0b', '7d76b0b', 'fpga/vendor/jt6295/hdl', 'hdl', (), ()),
+    ('jt6295', 'jotego/jt6295', 'f55e8e2', 'f55e8e2', 'fpga/vendor/jt6295/hdl', 'hdl', (), ()),
     ('jteeprom', 'jotego/jteeprom', '9c68ce8', '9c68ce8', 'fpga/vendor/jteeprom/hdl', 'hdl',
      (), ()),
     ('Dig Dug', 'MiSTer-devel/Arcade-DigDug_MiSTer', '3022bcc', '3022bcc',

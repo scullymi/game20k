@@ -303,7 +303,7 @@ COMPONENTS = [
     {
         "name": "JT6295 by Jose Tejada Gomez (jotego)",
         "short": "GPL-3.0-or-later",
-        "url": "https://github.com/jotego/jt6295 at 7d76b0b, folder hdl",
+        "url": "https://github.com/jotego/jt6295 at f55e8e2, folder hdl",
         "match": r"^fpga/vendor/jt6295/hdl/(jt12_comb|jt12_interpol|jt6295|jt6295_acc|"
                  r"jt6295_adpcm|jt6295_ctrl|jt6295_rom|jt6295_serial|jt6295_sh_rst|"
                  r"jt6295_timing)\.v$",
