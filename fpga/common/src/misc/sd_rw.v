@@ -7,7 +7,7 @@
 //--------------------------------------------------------------------------------------------------------
 
 
-// game20k: MODIFIED VERSION of Nanomig src/misc/sd_rw.v at d913239, which contains
+// game20k: MODIFIED VERSION of Nanomig src/misc/sd_rw.v at 645a907, which contains
 // MiSTle-Dev/NanoMig#168 (Manger74). It goes back to sd_reader.v of WangXuan95/FPGA-SDcard-Reader
 // and is therefore GPL-3.0. Modified 2026-10-09, changes Copyright (C) 2026 scullymi: a read gets
 // RD_TRIES attempts, its data CRC is checked, and a read that fails ends like a failed write

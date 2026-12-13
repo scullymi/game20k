@@ -82,8 +82,8 @@ VENDORED = [
     ('MiSTeryNano', 'MiSTle-Dev/MiSTeryNano', 'c8e4601', 'bd5043c', 'fpga/common/src/misc',
      'src/misc', ('sd_card.v', 'sd_rw.v', 'sdcmd_ctrl.v'),
      ('src/tang/nano20k/gowin_dpb/sector_dpram.v',)),
-    # d913239 contains MiSTle-Dev/NanoMig#168, which brought sd_card.v and sd_rw.v
-    ('Nanomig', 'MiSTle-Dev/Nanomig', 'd913239', 'd37dffc', 'fpga/common/src/misc', 'src/misc',
+    # MiSTle-Dev/NanoMig#168 brought sd_card.v and sd_rw.v
+    ('Nanomig', 'MiSTle-Dev/Nanomig', '645a907', '645a907', 'fpga/common/src/misc', 'src/misc',
      ('hid.v', 'mcu_spi.v', 'osd_u8g2.v', 'sysctrl.v'), ()),
     ('hdmi', 'hdl-util/hdmi', '08936f6', '517e214', 'fpga/common/src/hdmi', 'src', (), ()),
     ('NESTang', 'nand2mario/nestang', '1c00dc5', '5b24a71',
