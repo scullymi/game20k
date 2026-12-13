@@ -267,7 +267,7 @@ COMPONENTS = [
     {
         "name": "JT49 by Jose Tejada Gomez (jotego)",
         "short": "GPL-3.0-or-later",
-        "url": "https://github.com/jotego/jt49 at 6f1247f, folder hdl",
+        "url": "https://github.com/jotego/jt49 at 947e2e1, folder hdl",
         "match": r"^fpga/vendor/jt49/hdl/(jt49|jt49_bus|jt49_cen|jt49_div|jt49_eg|jt49_exp|"
                  r"jt49_noise)\.v$",
         "licence": "GPL-3.0-or-later, see the GPL text at the end",
