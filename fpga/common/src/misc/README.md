@@ -9,7 +9,7 @@ game20k changes in them are under the same license, see
 
 | File | From | Changed here |
 |---|---|---|
-| `hid.v` | MiSTeryNano `c8e4601fbf7264e13f4b18ac2d452444de6b51c5` | yes: an extra joystick byte for the shoulder, select, start and trigger buttons, the analog axes for the input test, and the Atari ST `keymap` instance removed with `kbd_row` and `kbd_column` tied to 0, since `atarist_keymap.v` is not copied |
+| `hid.v` | MiSTeryNano `a39e4a342d0fbad4a6b37b1326b45d878733232e` | yes: an extra joystick byte for the shoulder, select, start and trigger buttons, the analog axes for the input test, and the Atari ST `keymap` instance removed with `kbd_row` and `kbd_column` tied to 0, since `atarist_keymap.v` is not copied |
 | `mcu_spi.v` | MiSTeryNano, same commit | yes: SPI target 5 passed through, the RAM mirror. The bytes of a transaction are numbered on the SPI side, and the core clock resets nothing with the select, which lost the last byte when the select rose before it was through the synchronizer. An output `mcu_end` one clock after the last byte of a transaction, from the select through one more stage than the bytes. `mcu_start` from the byte's number, `spi_target` declared before its first use |
 | `osd_u8g2.v` | MiSTeryNano, same commit | yes: input `rotate`, the menu rotated by 90 degrees in landscape mode, `SCALE 4` for 720p, an output `visible` for the top level, the box geometry and the area flags registered and computed one pixel ahead for timing |
 | `sysctrl.v` | derived from MiSTeryNano `sysctrl.v`, same commit | our file: the SPI command state machine and its constants are Till's, about 60 lines taken verbatim from the 333-line `sysctrl.v`. The menu ROM, the generic settings and the value strobe for the game are ours. The menu read (CMD 8) sends the game's menu for the upstream Companion firmware |
@@ -22,7 +22,7 @@ the upstream commits:
 
 ```sh
 git clone https://github.com/MiSTle-Dev/MiSTeryNano.git /tmp/MiSTeryNano
-git -C /tmp/MiSTeryNano checkout c8e4601fbf7264e13f4b18ac2d452444de6b51c5
+git -C /tmp/MiSTeryNano checkout a39e4a342d0fbad4a6b37b1326b45d878733232e
 git clone https://github.com/MiSTle-Dev/Nanomig.git /tmp/Nanomig
 cd fpga/common/src/misc
 for f in hid mcu_spi osd_u8g2; do diff /tmp/MiSTeryNano/src/misc/$f.v $f.v; done

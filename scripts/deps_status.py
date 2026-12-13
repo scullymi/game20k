@@ -79,7 +79,7 @@ VENDORED = [
      ('README.md', 'rtl/ram_rom/spram.vhd', 'rtl/ram_rom/dpram_dc.vhd',
       'rtl/sound/Filters/tp_lpf_light.v', 'rtl/sound/Filters/tp_lpf_medium.v',
       'rtl/sound/Filters/tp_lpf_heavy.v')),
-    ('MiSTeryNano', 'MiSTle-Dev/MiSTeryNano', 'c8e4601', 'bd5043c', 'fpga/common/src/misc',
+    ('MiSTeryNano', 'MiSTle-Dev/MiSTeryNano', 'a39e4a3', 'a39e4a3', 'fpga/common/src/misc',
      'src/misc', ('sd_card.v', 'sd_rw.v', 'sdcmd_ctrl.v'),
      ('src/tang/nano20k/gowin_dpb/sector_dpram.v',)),
     # MiSTle-Dev/NanoMig#168 brought sd_card.v and sd_rw.v

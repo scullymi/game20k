@@ -77,7 +77,7 @@ COMPONENTS = [
     {
         "name": "MiSTeryNano and Nanomig files by Till Harbaum",
         "short": "GPL-3.0-or-later",
-        "url": "https://github.com/MiSTle-Dev/MiSTeryNano at c8e4601 (src/misc), "
+        "url": "https://github.com/MiSTle-Dev/MiSTeryNano at a39e4a3 (src/misc), "
                "https://github.com/MiSTle-Dev/Nanomig at 645a907 (sd_card.v)",
         "match": r"^fpga/common/src/misc/(hid|mcu_spi|osd_u8g2|sd_card|sysctrl)\.v$",
         "licence": "GPL-3.0-or-later, see the GPL text at the end",
@@ -424,7 +424,7 @@ COMPONENTS = [
     {
         "name": "sector_dpram.v, output of the Gowin IP generator, via MiSTeryNano",
         "short": "generator output under Gowin's header",
-        "url": "https://github.com/MiSTle-Dev/MiSTeryNano at c8e4601, "
+        "url": "https://github.com/MiSTle-Dev/MiSTeryNano at a39e4a3, "
                "src/tang/nano20k/gowin_dpb/sector_dpram.v",
         "match": r"^fpga/common/src/mcu/sector_dpram\.v$",
         "licence": "no licence text, Gowin's copyright header, see the note",
