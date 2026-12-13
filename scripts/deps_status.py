@@ -56,7 +56,7 @@ VENDORED = [
     # one copy for 1942, 1943, Ghosts'n Goblins and Pang
     ('jtcores', 'jotego/jtcores', '548b87b', 'df5876e',
      'fpga/vendor/jtcores', '', ('mc6809i_LICENSE.md',),
-     ('modules/jt12', 'modules/jtopl', 'modules/jt6295', 'modules/jteeprom',
+     ('modules/jt12', 'modules/jtopl', 'modules/jt6295',
       'modules/jtframe/hdl/cpu/t80/T80s.v')),   # T80s.v: fetched for the simulation
     ('mc6809 licence', 'cavnex/mc6809', '17e94a6', '17e94a6',
      'fpga/vendor/jtcores/modules/jtframe/hdl/cpu/mc6809i_LICENSE.md',
@@ -67,8 +67,9 @@ VENDORED = [
     ('jt49', 'jotego/jt49', '947e2e1', '947e2e1', 'fpga/vendor/jt49/hdl', 'hdl', (), ()),
     ('jtopl', 'jotego/jtopl', 'da13e94', 'da13e94', 'fpga/vendor/jtopl/hdl', 'hdl', (), ()),
     ('jt6295', 'jotego/jt6295', 'f55e8e2', 'f55e8e2', 'fpga/vendor/jt6295/hdl', 'hdl', (), ()),
-    ('jteeprom', 'jotego/jteeprom', '9c68ce8', '9c68ce8', 'fpga/vendor/jteeprom/hdl', 'hdl',
-     (), ()),
+    # jteeprom lives in jtcores since jotego/jteeprom was archived
+    ('jteeprom', 'jotego/jtcores', 'f81818b', 'f81818b', 'fpga/vendor/jteeprom/hdl',
+     'modules/jteeprom/hdl', (), ()),
     ('Dig Dug', 'MiSTer-devel/Arcade-DigDug_MiSTer', '3022bcc', '3022bcc',
      'fpga/digdug_hdmi/src/rtl_digdug', 'rtl', (), ('LICENSE',)),
     # README.upstream.md is the repository's README.md. spram.v, dpram_dc.v and tp_lpf_sel.sv are

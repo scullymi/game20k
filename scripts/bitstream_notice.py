@@ -314,10 +314,10 @@ COMPONENTS = [
     {
         "name": "JTEEPROM by Jose Tejada Gomez (jotego)",
         "short": "GPL-3.0-or-later",
-        "url": "https://github.com/jotego/jteeprom at 9c68ce8, folder hdl",
+        "url": "https://github.com/jotego/jtcores at f81818b, folder modules/jteeprom/hdl",
         "match": r"^fpga/vendor/jteeprom/hdl/(jt9346|jt9346_16b8b)\.v$",
         "licence": "GPL-3.0-or-later, see the GPL text at the end",
-        "note": "jt9346.v writes its RAM in Gowin's normal mode, marked game20k.",
+        "note": "Unchanged.",
         "show": [],
     },
     {
