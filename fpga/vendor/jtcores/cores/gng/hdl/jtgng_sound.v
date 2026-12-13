@@ -205,7 +205,7 @@ endgenerate
 
 // local reset
 // game20k: posedge instead of negedge, as in jt12/hdl/jt12_rst.v. Copy of
-// jtcores 548b87b.
+// jtcores f81818b33.
 reg [3:0] rst_cnt;
 
 always @(posedge clk)

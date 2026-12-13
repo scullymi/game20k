@@ -30,7 +30,7 @@ bytes."proms.hex" = { from = 0xD9000, to = 0xD9F00 }
 
 [[1943.fetch]]
 name = "T80s.v"
-url = "https://raw.githubusercontent.com/jotego/jtcores/548b87b32a1b528a16cb41f689accb179e85d1a8/modules/jtframe/hdl/cpu/t80/T80s.v"
+url = "https://raw.githubusercontent.com/jotego/jtcores/f81818b33a493bd912b1310bd25de8caf7dc6914/modules/jtframe/hdl/cpu/t80/T80s.v"
 blob = "6baa20633ae0d8bf389290b7252b74490bba62bd"
 
 [[1943.bench]]

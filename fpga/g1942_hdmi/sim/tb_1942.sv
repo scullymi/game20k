@@ -306,7 +306,7 @@ module tb_1942;
         if (!snap_harv && harv_q) begin                   // window closed: the truth now
             if (lg_n > lg_max) lg_max = lg_n;
             for (int i = 0; i < 4096; i++) ref_ram[i]        = dut.u_game.u_main.RAM.mem[i];
-            for (int i = 0; i < 2048; i++) ref_ram[4096 + i] = dut.u_game.u_sound.u_cpu.u_sysz80_nvram.u_ram.u_dual.u_ram.mem[i];
+            for (int i = 0; i < 2048; i++) ref_ram[4096 + i] = dut.u_game.u_sound.u_cpu.u_ram.mem[i];
             // a write begun before the close and still in progress counts. The mirror takes a
             // write when it begins, but the main RAM stores it only at its next clock enable.
             if (dut.mw_ram && dut.mw_q)     ref_ram[dut.m_flat]                 = dut.mir_dout;

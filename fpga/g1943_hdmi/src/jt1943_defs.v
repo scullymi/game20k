@@ -3,7 +3,7 @@
 // 1943 (game20k): global macros for the jtcores sources.
 //
 // JTFRAME passes these as tool-wide defines, read from cores/1943/cfg/macros.def
-// (jtcores 548b87b), the [sidi|mist] section included: JT1943_MCU_HLE replaces the
+// (jtcores f81818b), the [sidi|mist] section included: JT1943_MCU_HLE replaces the
 // i8751 by a table. Gowin has no define option in gw_sh, but it compiles all files
 // as one unit, so this file goes FIRST in the file list.
 `define JTFRAME_MEMGEN            // game ports come from mem_ports.inc (hdl/inc)

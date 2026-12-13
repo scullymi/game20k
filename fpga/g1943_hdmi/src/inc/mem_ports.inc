@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 scullymi
 // 1943 (game20k): the game port list that the jtframe Go tool
-// would generate as mem_ports.inc from cores/1943/cfg/mem.yaml (jtcores 548b87b),
+// would generate as mem_ports.inc from cores/1943/cfg/mem.yaml (jtcores f81818b),
 // written by hand with the same rules as the 1942 core:
 // addr_range [aw-1 : dw>>4], a _cs port only for buses without cs: in mem.yaml.
 //

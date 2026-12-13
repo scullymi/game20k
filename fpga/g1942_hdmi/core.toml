@@ -21,7 +21,6 @@ files = [
   "../vendor/jtcores/modules/jtframe/hdl/ram/jtframe_prom.v",
   "../vendor/jtcores/modules/jtframe/hdl/ram/jtframe_ram.v",
   "../vendor/jtcores/modules/jtframe/hdl/ram/jtframe_dual_ram.v",
-  "../vendor/jtcores/modules/jtframe/hdl/ram/jtframe_dual_nvram.v",
   "../vendor/jtcores/modules/jtframe/hdl/cpu/jtframe_z80wait.v",
   "../vendor/jtcores/modules/jtframe/hdl/cpu/jtframe_z80.v",
   "../vendor/jtcores/cores/1942/hdl/jt1942_main.v",
@@ -71,6 +70,8 @@ files = [
 ]
 
 [synth]
+# jt1942_obj.v connects the net LHBL_eff before it declares it, slang refuses that by default
+slang_options = ["--allow-use-before-declare"]
 ram_block = [
   "game.u_game.u_video.u_prom_d6.mem",
   "game.u_game.u_video.u_prom_d2.mem",

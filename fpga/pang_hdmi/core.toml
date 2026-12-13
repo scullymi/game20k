@@ -22,6 +22,7 @@ files = [
   # the global macros first: all files are read as one unit
   "src/jtpang_defs.v",
   "../vendor/jtcores/modules/jtframe/hdl/ram/jtframe_dual_ram.v",
+  "../vendor/jtcores/modules/jtframe/hdl/ram/jtframe_dualwr_ram.v",
   "../vendor/jtcores/modules/jtframe/hdl/ram/jtframe_dual_nvram.v",
   "../vendor/jtcores/modules/jtframe/hdl/ram/jtframe_obj_buffer.v",
   "../vendor/jtcores/modules/jtframe/hdl/cpu/jtframe_z80wait.v",

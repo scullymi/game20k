@@ -163,9 +163,6 @@ module game_core #(
         .cpu_addr   (cpu_addr),     .cpu_rnw    (cpu_rnw),      .cpu_dout   (cpu_dout),
         .flip       (flip),         .LVBL       (LVBL),         .LHBL       (LHBL),
         .hcnt       (h[2:0]),       .dip_pause  (1'b1),
-        // jotego holds start 1 for 511 frames when no NVRAM was loaded, so that Super Pang
-        // sets its EEPROM up. Here the EEPROM section of the file is loaded every time.
-        .init_n     (1'b1),
         .char_en    (char_en),      .obj_en     (obj_en),       .video_enq  (video_en),
         .attr_cs    (attr_cs),      .vram_cs    (vram_cs),      .vram_msb   (vram_msb),
         .pal_cs     (pal_cs),       .pal_bank   (pal_bank),

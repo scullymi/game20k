@@ -1,7 +1,7 @@
 /* SPDX-FileCopyrightText: 2026 Jose Tejada Gomez
  * SPDX-License-Identifier: GPL-3.0-or-later
  * Date: 1-1-2020 */
-// game20k: changed copy of jotego/jtcores 548b87b32a1b528a16cb41f689accb179e85d1a8
+// game20k: changed copy of jotego/jtcores f81818b33a493bd912b1310bd25de8caf7dc6914
 // modules/jtframe/hdl/cpu/jtframe_z80wait.v. Only change: with GAME20K_Z80_GAP defined,
 // jtframe_z80wait keeps its clock enables that many clocks apart, see there.
 

@@ -175,7 +175,9 @@ module game_core #(
     // ---------------- The game ----------------
     wire [ 3:0] red, green, blue;
     wire [ 7:0] pal_idx;                // the same pixel as palette index
-    wire        LHBL, LVBL, HS, VS, pxl2_cen, pxl_cen;
+    wire        LHBL, LVBL, HS, VS;
+    // the pixel enables go into the game (JTFRAME_PXLCLK in jt1942_defs.v)
+    wire        pxl2_cen = cen12, pxl_cen = cen6;
     wire [ 9:0] psg0, psg1;
     wire [10:1] tmap_addr, chram_addr;
     wire [15:0] tmap_dout, chram_din, chram_o16;

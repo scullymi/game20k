@@ -1,9 +1,6 @@
 /* SPDX-FileCopyrightText: 2026 Jose Tejada Gomez
  * SPDX-License-Identifier: GPL-3.0-or-later
  * Date: 27-10-2017 */
-// game20k: changed copy of jotego/jtcores 548b87b32a1b528a16cb41f689accb179e85d1a8
-// modules/jtframe/hdl/ram/jtframe_dual_ram.v. Only change: the two RAM processes use Gowin's
-// normal write mode, see the comment at qq0 below and fpga/vendor/jtcores/README.md.
 
 // Generic dual port RAM with clock enable
 // parameters:
@@ -150,7 +147,7 @@ localparam POCKET=0;
             wire [DW-1:0] data0_m, data1_m;
             wire [AW-1:0] addr0_m, addr1_m;
             wire          cen0_m, cen1_m, we0_m, we1_m;
-            (* ramstyle = "no_rw_check" *) reg [DW-1:0] mem[0:(2**AW)-1];
+            reg [DW-1:0] mem[0:(2**AW)-1];
 
             generate
                 if( LATCH0_IN!=0 ) begin : gen_latch0_input
@@ -203,18 +200,26 @@ localparam POCKET=0;
                 end
             endgenerate
 
-            always @(posedge clk0) if(cen0_m) begin
-                // game20k: Gowin "normal" write mode (SUG550 4.2, example 1). The upstream
-                // read-before-write form maps to a DPB with WRITE_MODE 2'b10, which the
-                // GW2AR-18C place and route rejects (PA2122). During a write the output now
-                // holds its last value instead of the old content of the written address.
-                if(!we0_m) qq0 <= mem[addr0_m];
-                if(we0_m) mem[addr0_m] <= data0_m;
+            reg  [AW-1:0] ahold0;
+            wire [AW-1:0] ard0 = cen0_m ? addr0_m : ahold0;
+
+            always @(posedge clk0) begin
+                if(cen0_m) ahold0 <= addr0_m;
+                if(cen0_m && we0_m) begin
+                    mem[ard0] <= data0_m;
+                    qq0 <= data0_m;
+                end else qq0 <= mem[ard0];
             end
 
-            always @(posedge clk1) if(cen1_m) begin
-                if(!we1_m) qq1 <= mem[addr1_m];   // game20k: as at qq0
-                if(we1_m) mem[addr1_m] <= data1_m;
+            reg  [AW-1:0] ahold1;
+            wire [AW-1:0] ard1 = cen1_m ? addr1_m : ahold1;
+
+            always @(posedge clk1) begin
+                if(cen1_m) ahold1 <= addr1_m;
+                if(cen1_m && we1_m) begin
+                    mem[ard1] <= data1_m;
+                    qq1 <= data1_m;
+                end else qq1 <= mem[ard1];
             end
 
             /* verilator lint_off WIDTH */
