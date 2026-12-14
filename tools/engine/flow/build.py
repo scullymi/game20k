@@ -235,7 +235,7 @@ def slang_args(b: Build, verilog: list[Path], prims: Path) -> list[str]:
         "SYNTHESIS",
         "-D",
         "YOSYS",
-        *(a for d in b.project.board.defines for a in ("-D", d)),
+        *(a for d in [*b.platform.defines, *b.project.board.defines] for a in ("-D", d)),
         *b.core.synth.slang_options,
         *(a for name, value in params.items() for a in ("-G", f"{name}={value}")),
         "-v",

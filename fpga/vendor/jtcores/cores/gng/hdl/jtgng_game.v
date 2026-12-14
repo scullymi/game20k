@@ -1,9 +1,8 @@
 /* SPDX-FileCopyrightText: 2026 Jose Tejada Gomez
  * SPDX-License-Identifier: GPL-3.0-or-later
  * Date: 27-10-2017 */
-// game20k: copy of jtcores 548b87b cores/gng/hdl/jtgng_game.v. Changes, each marked:
-// cen6, cen3 and cen1p5 come in as ports (src/inc/mem_ports.inc) instead of jtframe_cen48,
-// which expects a 48 MHz clk, and the main RAM writes go out for the RetroAchievements mirror.
+// game20k: copy of jtcores f81818b33 cores/gng/hdl/jtgng_game.v. Change, marked: the main RAM
+// writes go out for the RetroAchievements mirror.
 
 
 module jtgng_game(
@@ -36,8 +35,6 @@ assign mir_ab      = cpu_AB;
 assign mir_dout    = cpu_dout;
 assign debug_view  = debug_bus[7] ? st_snd :
             { 3'd0, ~sres_b, 2'd0, blcnten, OKOUT };
-
-// game20k: jtframe_cen48 u_cen removed, see the header
 
 jtgng_timer u_timer(
     .clk       ( clk      ),

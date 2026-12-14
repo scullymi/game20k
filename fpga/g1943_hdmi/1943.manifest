@@ -6,7 +6,7 @@
 #   gfx_sort=hvvvx    address bits 4:1 sorted HVVV -> VVVH, as JTFRAME's loader does for a
 #                     bus with this gfx_sort in mem.yaml (jtframe_dwnld.v, gfx4)
 #
-# The layout is jotego's (jtcores cores/1943/cfg/mame2mra.toml at 548b87b): maincpu, audiocpu,
+# The layout is jotego's (jtcores cores/1943/cfg/mame2mra.toml at f81818b): maincpu, audiocpu,
 # gfx1 and tilerom swapped (reverse), gfx2 and gfx4 16 bits wide in the order 4,0,5,1,6,2,7,3,
 # gfx3 16 bits wide and reversed (bm25 on the even byte), mcu at JTFRAME_PROM_START, proms in
 # the order 4,7,0,6,1,2,10,3,11,9,8,5, which jt1943_game.v decodes with prog_addr[11:8]. The

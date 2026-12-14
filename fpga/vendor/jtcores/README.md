@@ -2,7 +2,7 @@
 
 The files under this folder are copied from
 [jotego/jtcores](https://github.com/jotego/jtcores) at commit
-`548b87b32a1b528a16cb41f689accb179e85d1a8` (4 October 2026), with the folder layout of the
+`f81818b33a493bd912b1310bd25de8caf7dc6914` (12 December 2026), with the folder layout of the
 repository kept, so `cores/1942/hdl/jt1942_game.v` here is `cores/1942/hdl/jt1942_game.v` there.
 Only the files the four games need are copied: the games themselves (`cores/1942/hdl`,
 `cores/1943/hdl`, `cores/gng/hdl`, `cores/pang/hdl`) and the parts of JTFRAME they instantiate
@@ -22,16 +22,17 @@ the README.md in `../jt12`, `../jt49`, `../jtopl`, `../jt6295` and `../jteeprom`
 
 | Folder | Author | License | Changed here |
 |---|---|---|---|
-| `cores/1942/hdl` | Jose Tejada Gomez (jotego) | GPL-3.0-or-later | `jt1942_obj.v`, `jt1942_main.v`, `jt1942_sound.v`, `jt1942_game.v`, `jt1942_colmix.v`, `jt1942_video.v`, see below |
+| `cores/1942/hdl` | Jose Tejada Gomez (jotego) | GPL-3.0-or-later | `jt1942_main.v`, `jt1942_sound.v`, `jt1942_game.v`, `jt1942_colmix.v`, `jt1942_video.v`, see below |
 | `cores/1943/hdl` | Jose Tejada Gomez | GPL-3.0-or-later | `jt1943_main.v`, `jt1943_game.v`, `jt1943_colmix.v`, `jt1943_video.v`, see below |
 | `cores/gng/hdl` | Jose Tejada Gomez | GPL-3.0-or-later | `jtgng_game.v`, `jtgng_main.v`, `jtgng_sound.v`, see below |
 | `cores/pang/hdl` | Jose Tejada Gomez | GPL-3.0-or-later | `jtpang_main.v`, see below |
-| `modules/jtframe/hdl` (without `cpu/t80` and `cpu/mc6809i.v`) | Jose Tejada Gomez | GPL-3.0-or-later | `ram/jtframe_dual_ram.v`, `cpu/jtframe_z80wait.v`, `cpu/jtframe_sys6809.v`, see below |
+| `modules/jtframe/hdl` (without `cpu/t80` and `cpu/mc6809i.v`) | Jose Tejada Gomez | GPL-3.0-or-later | `cpu/jtframe_z80wait.v`, `cpu/jtframe_sys6809.v`, see below |
 | `modules/jtframe/hdl/cpu/t80` | Daniel Wallner, later changes by MikeJ, Sorgelig and others | BSD-style, see the file heads | no |
-| `modules/jtframe/hdl/cpu/mc6809i.v` | Greg Miller, changes by Jose Tejada Gomez | BSD-style, see below | upstream fix `bd9fefa`, active-high reset, see below |
+| `modules/jtframe/hdl/cpu/mc6809i.v` | Greg Miller, changes by Jose Tejada Gomez | BSD-style, see below | active-high reset, see below |
 
-The upstream files keep their headers, except the two port lists in `modules/jtframe/hdl/inc`,
-which have none upstream. The T80 license asks for the copyright notice in the documentation of a
+The upstream files keep their headers. The two port lists in `modules/jtframe/hdl/inc` and
+`modules/jtframe/hdl/cpu/jtframe_hd6309_arith.v` have none upstream, the repository's `LICENSE`
+is GPL-3.0. The T80 license asks for the copyright notice in the documentation of a
 synthesized form, which [THIRD-PARTY.md](../../../THIRD-PARTY.md) gives.
 
 `modules/jtframe/hdl/cpu/mc6809i.v` is jotego's changed copy of `mc6809i.v` from
@@ -50,35 +51,19 @@ and check its git blob hash.
 
 Every change is marked `game20k` in the text.
 
-- **`modules/jtframe/hdl/ram/jtframe_dual_ram.v`** (all four games): both RAM processes read
-  only when they do not write (Gowin's normal write mode). Upstream reads before it writes,
-  which Gowin maps to a dual-port block RAM in read-before-write mode, and the place and route
-  for the GW2AR-18C rejects that (error PA2122). During a write the output now holds its last
-  value instead of the old content of the written address. In 1942 only the CPU side of these
-  RAMs writes, and the CPU does not read in the same cycle. In 1943 the CPUs do not read in the
-  cycle they write, and the sprite line buffer (`jtgng_objbuf.v`) takes each pixel before it
-  clears it.
 - **`modules/jtframe/hdl/cpu/jtframe_z80wait.v`** (Pang): with `GAME20K_Z80_GAP` defined
   (`fpga/pang_hdmi/src/jtpang_defs.v`), the CPU's clock enables stay at least that many clocks
   apart. The upstream recovery of enables lost to ROM waits can put one 2 clocks after the
   previous. At 37.125 MHz with an 8 MHz CPU that is too early for a RAM byte, and Pang read a
   wrong return address from its stack. jotego warns about the recovery at 48 MHz and 8 MHz. The
   other games do not define the macro and get the upstream logic.
-- **`modules/jtframe/hdl/cpu/mc6809i.v`** (Ghosts'n Goblins): jotego's later fix `bd9fefa`
-  ("correct interrupt and stack timing") on top of the copy, nothing else of jtcores after
-  `548b87b`. SYNC and CWAI wait the measured number of cycles, PSHS and PSHU with an empty
-  register mask make no stack access, SWI goes to the stack without a spare cycle, and SWI3 keeps
-  its interrupt type, where a missing `else` turned it into SWI.
 - **`modules/jtframe/hdl/cpu/mc6809i.v`, `cpu/jtframe_sys6809.v`, `cores/gng/hdl/jtgng_main.v`**
   (Ghosts'n Goblins): the CPU's reset is active high (`RESET`, `rst`) and comes straight from a
   register in jtgng_main, in reset from power-on until two clocks after `rst` falls, as
   `jt12_rst` does. The 6809 resets asynchronously and Gowin's asynchronous clear is active high:
   an active-low reset needs a LUT between the register and every clear, on a timed path through
-  the clear and the CPU's logic. `jtframe_sys6809` keeps `rstn` and passes it on inverted.
-- **`cores/1942/hdl/jt1942_obj.v`:** `wire LHBL_eff` moved above its first use. Upstream uses
-  the net before declaring it, which Gowin's tools warn about (EX3638) because it usually means
-  a second, undriven net. Here both are one bit wide and the same net, so nothing changes in
-  the logic.
+  the clear and the CPU's logic. `jtframe_sys6809_dma` and `jtframe_sys6809_cpu` take `rst`,
+  `jtframe_sys6809` keeps `rstn` and passes it on inverted.
 - **`cores/1942/hdl/jt1942_main.v`, `jt1942_sound.v`, `jt1942_game.v`:** taps for the RAM
   mirror of RetroAchievements (`fpga/common/src/mcu/ram_mirror.sv`). jt1942_main brings out
   the write strobe of its main RAM, jt1942_sound the write strobe, address and data of its sound
@@ -108,9 +93,6 @@ Every change is marked `game20k` in the text.
   block RAM, so `rom_cs` of the sound CPU is left open and `rom_ok` is tied to 1. Here both go
   to the game's ports `snd_cs` and `snd_ok`, and the sound CPU waits for its data like the main
   CPU.
-- **`cores/gng/hdl/jtgng_game.v`:** `cen6`, `cen3` and `cen1p5` come in as ports (declared in
-  `fpga/gng_hdmi/src/inc/mem_ports.inc`) instead of from `jtframe_cen48`, which expects a
-  48 MHz clock. `jtframe_cen48` is left out.
 - **`cores/gng/hdl/jtgng_main.v`, `jtgng_game.v`:** taps for the RAM mirror of
   RetroAchievements (`fpga/common/src/mcu/ram_mirror.sv`). jtgng_main brings out the write strobe
   of its work RAM (`mir_we`), jtgng_game passes it out together with the CPU's address and data
@@ -125,13 +107,22 @@ Every change is marked `game20k` in the text.
 1943 turns its picture by 180 degrees with jotego's `dip_flip` input, which its `game_core.sv`
 sets. That needs no change here.
 
+`cores/1942/hdl/jt1942_obj.v` connects the net `LHBL_eff` before it declares it. Both are one
+bit wide and the same net. `fpga/g1942_hdmi/core.toml` lets slang accept that
+(`--allow-use-before-declare`) instead of a change to the file.
+
+`modules/jtframe/hdl/cpu/mc6809i.v` instantiates `jtframe_hd6309_arith` for the HD6309
+instructions. Ghosts'n Goblins runs it as a 6809 (`HD6309` 0), so the module never starts, but
+it has to be in the file list. Synthesis cannot prove the HD6309 states unreachable and keeps
+part of their logic.
+
 ## Checking the copy
 
 Every file not named above is byte for byte the upstream file. To check:
 
 ```sh
 git clone --filter=blob:none --sparse https://github.com/jotego/jtcores.git /tmp/jtcores
-git -C /tmp/jtcores checkout 548b87b32a1b528a16cb41f689accb179e85d1a8
+git -C /tmp/jtcores checkout f81818b33a493bd912b1310bd25de8caf7dc6914
 git -C /tmp/jtcores sparse-checkout set cores/1942 cores/1943 cores/gng cores/pang modules/jtframe/hdl
 cd fpga/vendor/jtcores
 for f in $(find . -type f ! -name README.md ! -name mc6809i_LICENSE.md); do cmp -s "$f" "/tmp/jtcores/$f" || echo "differs: $f"; done

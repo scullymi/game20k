@@ -12,8 +12,7 @@ and [`../vendor/jt49/`](../vendor/jt49/README.md). [THIRD-PARTY.md](../../THIRD-
 their authors, commits and licenses.
 
 Changed copies say so in their head and mark each change with `game20k`:
-`jtframe_dual_ram.v` (Gowin write mode), `jt12_rst.v` and `jtgng_sound.v` (reset on the rising
-edge), `jt12_top.v` (SSG level table), `jtgng_game.v` (clock enables from outside, mirror tap),
+`jt12_rst.v` and `jtgng_sound.v` (reset on the rising edge), `jtgng_game.v` (mirror tap),
 `jtgng_main.v` (mirror tap, active-high CPU reset), `jtframe_sys6809.v` and `mc6809i.v`
-(active-high reset, `mc6809i.v` also jotego's fix `bd9fefa`).
+(active-high reset).
 The files directly in `src/`, `sim/`, the manifest and the menu are GPL-3.0-only.

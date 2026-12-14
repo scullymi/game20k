@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 scullymi
 // Ghosts'n Goblins (game20k): the game port list that the jtframe Go tool would
-// generate as mem_ports.inc from cores/gng/cfg/mem.yaml (jtcores 548b87b), written by hand
+// generate as mem_ports.inc from cores/gng/cfg/mem.yaml (jtcores f81818b), written by hand
 // with the rules of the 1942 and 1943 ports: addr_range [aw-1 : dw>>4], a _cs port only for
 // buses without cs: in mem.yaml.
 //
-// GnG's mem.yaml has no clocks: section, the game makes its enables with jtframe_cen48 from
-// a 48 MHz clk. The copy of jtgng_game.v here takes them from these ports instead.
+// clocks: clk48 -> 6M with outputs cen6 cen3 cen1p5
     input cen6, cen3, cen1p5,
     // Audio channels (audio.yaml: jt03_psg 10 bit unsigned, jt03_fm 16 bit signed)
     output        [ 9:0] psg0,

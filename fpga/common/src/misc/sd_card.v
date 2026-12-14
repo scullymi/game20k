@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// game20k: MODIFIED VERSION of Nanomig src/misc/sd_card.v (Till Harbaum) at d913239, which
+// game20k: MODIFIED VERSION of Nanomig src/misc/sd_card.v (Till Harbaum) at 645a907, which
 // contains MiSTle-Dev/NanoMig#168 (Manger74). The game20k changes are marked "game20k":
 // a failed MCU read answers 0x02, command 9 polls an MCU sector without a new request, and a
 // sector the MCU has not clocked out completely stays ready for the next poll.
@@ -21,20 +21,13 @@
 //
 //  This takes two optional global defines:
 //  - NO_COMPANION, disables the FPGA Companion interface entirely
-//  - DISABLE_ROM_IMAGE disables the ROM image download interface
+//  - ENABLE_ROM_LOADER enables the ROM image download interface
 //       to save some logic if unused. This is implied by NO_COMPANION
 //  - IMAGE_INDEX, index of an (optional) image to be used for direct
 //       SD card access without companion (NO_COMPANION set)
 //  - IMAGE_SIZE, size in bytes of an (optional) image to be used for direct
 //       SD card access without companion (NO_COMPANION set)
 //
-
-// without companion interface the rom interface is also disabled
-`ifdef NO_COMPANION
- `ifndef DISABLE_ROM_IMAGE
-  `define DISABLE_ROM_IMAGE
- `endif
-`endif
 
 `ifdef IMAGE_INDEX
  `ifndef IMAGE_SIZE
@@ -83,7 +76,7 @@ module sd_card # (
     // up to eight drive images supported
     output reg [7:0]  image_mounted,
 
-`ifndef DISABLE_ROM_IMAGE
+`ifdef ENABLE_ROM_LOADER
     // up to eight rom images supported
 	output reg		  rom_image_selection_strobe,
     output reg [2:0]  rom_image_selected,
@@ -271,7 +264,7 @@ sector_dpram buffer(
 
 `ifndef NO_COMPANION   // no IRQ handling without companion
    
-`ifndef DISABLE_ROM_IMAGE
+`ifdef ENABLE_ROM_LOADER
 reg	      rom_image_trigger_irq;   
 `endif
    
@@ -297,7 +290,7 @@ always @(posedge clk, negedge rstn) begin
       if(start_any && !startD && !direct_enable)
         irq <= 1'b1;
 
-`ifndef DISABLE_ROM_IMAGE
+`ifdef ENABLE_ROM_LOADER
 	  // if a rom image transfer has been accepted by the core, raise
 	  // interrupt to start transfer
 	  if(rom_image_accepted || rom_image_trigger_irq )  // initial IRQ
@@ -307,7 +300,7 @@ always @(posedge clk, negedge rstn) begin
 end
 `endif // !`ifndef NO_COMPANION
    
-`ifndef DISABLE_ROM_IMAGE
+`ifdef ENABLE_ROM_LOADER
 // register indicating whether the core has accepted a rom image
 reg [7:0] rom_image_valid;   
 
@@ -369,7 +362,7 @@ always @(posedge clk, negedge rstn) begin
 `endif
 `endif
 	  
-`ifndef DISABLE_ROM_IMAGE
+`ifdef ENABLE_ROM_LOADER
 	  // rom image handling related values
       rom_image_selection_strobe <= 1'b0;
       rom_image_selected <= 3'd0;
@@ -400,7 +393,7 @@ always @(posedge clk, negedge rstn) begin
 `endif
 `endif
 
-`ifndef DISABLE_ROM_IMAGE
+`ifdef ENABLE_ROM_LOADER
 	  // store core reply to the rom image selection request
 	  if(rom_image_selection_strobe) begin
 		 rom_image_valid[rom_image_selected] <= rom_image_accepted;
@@ -560,7 +553,9 @@ always @(posedge clk, negedge rstn) begin
 			// $display("sd_card.v: MCU start byte received: %0d", data_in);
 			
 			byte_cnt <= 4'd0;	    
-			data_out <= { card_stat, card_type, 1'b0, mcu_wr_err };
+			// bit 1: card busy with a request of the core (see SPI.md), the MCU
+			// uses this to wait before it swaps images or reads sectors itself
+			data_out <= { card_stat, card_type, (core_request != CORE_REQ_IDLE), mcu_wr_err };
 
 			// game20k: the 0x00 that announces an MCU sector goes out with the byte after the
 			// one that sets it. An MCU that ends the transfer after a busy reply (to poll again
@@ -730,7 +725,7 @@ always @(posedge clk, negedge rstn) begin
                end
             end
 
-`ifndef DISABLE_ROM_IMAGE
+`ifdef ENABLE_ROM_LOADER
             // SDC CMD 8: IMAGE, used to e.g. load kickstart (unless read from flash)
             if(command == 8'd8) begin
                if(byte_cnt == 4'd0) sub_command <= data_in;
@@ -809,7 +804,7 @@ always @(posedge clk, negedge rstn) begin
 				  endcase
 			   end
 			end // if (command == 8'd8)
-`endif   // !DISABLE_ROM_IMAGE
+`endif //  `ifdef ENABLE_ROM_LOADER			
 			   
 			if(byte_cnt != 4'd15) byte_cnt <= byte_cnt + 4'd1;    
          end

@@ -36,7 +36,7 @@ bytes."id.hex" = { from = 0x3AA00, to = 0x3AB00, define = "ID_SECTION" }
 
 [[1942.fetch]]
 name = "T80s.v"
-url = "https://raw.githubusercontent.com/jotego/jtcores/548b87b32a1b528a16cb41f689accb179e85d1a8/modules/jtframe/hdl/cpu/t80/T80s.v"
+url = "https://raw.githubusercontent.com/jotego/jtcores/f81818b33a493bd912b1310bd25de8caf7dc6914/modules/jtframe/hdl/cpu/t80/T80s.v"
 blob = "6baa20633ae0d8bf389290b7252b74490bba62bd"
 
 # the core's sources as the build reads them, the VHDL T80 replaced by T80s.v

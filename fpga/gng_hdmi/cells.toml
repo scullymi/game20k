@@ -7,17 +7,17 @@
 [tangnano20k]
 "$print" = 20
 "$scopeinfo" = 9
-"ALU" = 1765
+"ALU" = 1751
 "BUFG" = 1
 "CLKDIV" = 1
-"DFF" = 8113
+"DFF" = 8150
 "DPB" = 13
 "DPX9B" = 11
 "ELVDS_OBUF" = 4
 "GND" = 1
 "IBUF" = 7
 "IOBUF" = 37
-"LUT" = 12888
+"LUT" = 13549
 "MULT18X18" = 3
 "OBUF" = 42
 "OSER10" = 3

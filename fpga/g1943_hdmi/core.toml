@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 scullymi
 # 1943 with HDMI. The platform comes from ../common, see ../common/platform.toml. This folder
-# holds the game: jotego's core in ../vendor/jtcores (jtcores 548b87b), jt12 (YM2203 as jt03) in
+# holds the game: jotego's core in ../vendor/jtcores (jtcores f81818b), jt12 (YM2203 as jt03) in
 # ../vendor/jt12 and jt49 in ../vendor/jt49, all GPL-3.0-or-later, the T80 BSD-style, each folder
-# with a README.md. Changed files carry "game20k" in the text: jtframe_dual_ram (Gowin write
-# mode, as for 1942), jt12_rst and jtgng_sound (reset on the rising edge), jt12_top (SSG level
-# table), jt1943_main, _game, _video, _colmix (mirror taps, palette index, sound ROM from SDRAM).
+# with a README.md. Changed files carry "game20k" in the text: jt12_rst and jtgng_sound (reset on
+# the rising edge), jt1943_main, _game, _video, _colmix (mirror taps, palette index, sound ROM
+# from SDRAM).
 # The RAM mirror is ../common/src/mcu/ram_mirror.sv.
 
 [core]
@@ -21,7 +21,7 @@ files = [
   "../vendor/jt12/hdl/jt12_rst.v",
   "../vendor/jtcores/modules/jtframe/hdl/ram/jtframe_ram.v",
   "../vendor/jtcores/modules/jtframe/hdl/ram/jtframe_dual_ram.v",
-  "../vendor/jtcores/modules/jtframe/hdl/ram/jtframe_dual_nvram.v",
+  "../vendor/jtcores/modules/jtframe/hdl/ram/jtframe_dualwr_ram.v",
   "../vendor/jtcores/modules/jtframe/hdl/cpu/jtframe_z80wait.v",
   "../vendor/jtcores/modules/jtframe/hdl/cpu/jtframe_z80.v",
   "../vendor/jtcores/cores/1943/hdl/jt1943_main.v",

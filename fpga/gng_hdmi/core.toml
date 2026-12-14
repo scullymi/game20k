@@ -1,13 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 scullymi
 # Ghosts'n Goblins with HDMI. The platform comes from ../common, see ../common/platform.toml.
-# This folder holds the game: jotego's core in ../vendor/jtcores (jtcores 548b87b), jt12 (YM2203
+# This folder holds the game: jotego's core in ../vendor/jtcores (jtcores f81818b), jt12 (YM2203
 # as jt03) in ../vendor/jt12 and jt49 in ../vendor/jt49, all GPL-3.0-or-later, the T80
 # BSD-style, the 6809 (mc6809i.v, Greg Miller) BSD, see README.md. Changed files carry "game20k"
-# in the text: jtframe_dual_ram (Gowin write mode), jt12_rst and jtgng_sound (reset on the rising
-# edge), jt12_top (SSG level table), jtgng_game (clock enables from outside, mirror tap),
-# jtgng_main (mirror tap, active-high CPU reset), jtframe_sys6809 and mc6809i (active-high reset,
-# mc6809i also jotego's fix bd9fefa). The RAM mirror is ../common/src/mcu/ram_mirror.sv.
+# in the text: jt12_rst and jtgng_sound (reset on the rising edge), jtgng_game (mirror tap),
+# jtgng_main (mirror tap, active-high CPU reset), jtframe_sys6809 and mc6809i (active-high
+# reset). The RAM mirror is ../common/src/mcu/ram_mirror.sv.
 
 [core]
 name = "gng_hdmi"
@@ -21,7 +20,9 @@ files = [
   "src/jtgng_defs.v",
   "../vendor/jt12/hdl/jt12_rst.v",
   "../vendor/jtcores/modules/jtframe/hdl/ram/jtframe_dual_ram.v",
+  "../vendor/jtcores/modules/jtframe/hdl/ram/jtframe_dualwr_ram.v",
   "../vendor/jtcores/modules/jtframe/hdl/jtframe_ff.v",
+  "../vendor/jtcores/modules/jtframe/hdl/cpu/jtframe_hd6309_arith.v",
   "../vendor/jtcores/modules/jtframe/hdl/cpu/mc6809i.v",
   "../vendor/jtcores/modules/jtframe/hdl/cpu/jtframe_sys6809.v",
   "../vendor/jtcores/cores/gng/hdl/jtgng_main.v",
@@ -78,7 +79,6 @@ files = [
   "../vendor/jt49/hdl/jt49.v",
   "../vendor/jt12/hdl/jt12_top.v",
   "../vendor/jt12/hdl/jt03.v",
-  "../vendor/jtcores/modules/jtframe/hdl/ram/jtframe_dual_nvram.v",
   "../vendor/jtcores/modules/jtframe/hdl/cpu/jtframe_z80wait.v",
   "../vendor/jtcores/modules/jtframe/hdl/cpu/jtframe_z80.v",
   "../vendor/jtcores/cores/gng/hdl/jtgng_sound.v",

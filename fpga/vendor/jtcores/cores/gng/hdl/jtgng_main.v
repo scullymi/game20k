@@ -3,7 +3,7 @@
  * Date: 27-10-2017 */
 
 // Ghosts'n Goblins: Main CPU
-// game20k: copy of jtcores 548b87b cores/gng/hdl/jtgng_main.v. Changes, marked: the output
+// game20k: copy of jtcores f81818b33 cores/gng/hdl/jtgng_main.v. Changes, marked: the output
 // mir_we, the write strobe of the work RAM, for the RetroAchievements mirror, and the CPU's reset
 // as an active-high register.
 

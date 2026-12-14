@@ -15,7 +15,7 @@
 //! One side belongs to the SD card reader, the other to the Companion or the core.
 //!
 //! The module is output of the Gowin IP generator, the instantiation of the DPB primitive
-//! with its parameters, with Gowin's header above. It comes from MiSTeryNano at c8e4601,
+//! with its parameters, with Gowin's header above. It comes from MiSTeryNano at a39e4a3,
 //! src/tang/nano20k/gowin_dpb/sector_dpram.v. game20k added the default_nettype line, wire
 //! in the port declarations and these comments, Copyright (C) 2026 scullymi. The file
 //! carries no SPDX tag because it is not ours alone, see THIRD-PARTY.md.

@@ -10,6 +10,7 @@
 `define JTFRAME_MEMGEN            // game ports come from mem_ports.inc (src/inc)
 `define JTFRAME_COLORW   4
 `define JTFRAME_BUTTONS  2
+`define JTFRAME_PXLCLK   6        // pxl_cen and pxl2_cen come from outside the game
 `define JTFRAME_HEADER   4
 `define JTFRAME_BA1_START 'h14000
 `define JTFRAME_BA2_START 'h18000

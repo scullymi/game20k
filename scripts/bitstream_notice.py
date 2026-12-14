@@ -65,7 +65,7 @@ COMPONENTS = [
         "name": "FPGA-SDcard-Reader by WangXuan95, via Nanomig",
         "short": "GPL-3.0",
         "url": "https://github.com/WangXuan95/FPGA-SDcard-Reader, the files from "
-               "https://github.com/MiSTle-Dev/Nanomig at d913239, which contains "
+               "https://github.com/MiSTle-Dev/Nanomig at 645a907, which contains "
                "https://github.com/MiSTle-Dev/NanoMig/pull/168",
         "match": r"^fpga/common/src/misc/(sd_rw|sdcmd_ctrl)\.v$",
         "licence": "GPL-3.0, see the GPL text at the end",
@@ -77,8 +77,8 @@ COMPONENTS = [
     {
         "name": "MiSTeryNano and Nanomig files by Till Harbaum",
         "short": "GPL-3.0-or-later",
-        "url": "https://github.com/MiSTle-Dev/MiSTeryNano at c8e4601 (src/misc), "
-               "https://github.com/MiSTle-Dev/Nanomig at d913239 (sd_card.v)",
+        "url": "https://github.com/MiSTle-Dev/MiSTeryNano at a39e4a3 (src/misc), "
+               "https://github.com/MiSTle-Dev/Nanomig at 645a907 (sd_card.v)",
         "match": r"^fpga/common/src/misc/(hid|mcu_spi|osd_u8g2|sd_card|sysctrl)\.v$",
         "licence": "GPL-3.0-or-later, see the GPL text at the end",
         "note": "Upstream these files carry no licence header. game20k's copies carry the SPDX "
@@ -136,7 +136,7 @@ COMPONENTS = [
         "name": "T80 Ver 350, the Z80 core by Daniel Wallner, in the 1942, 1943, Ghosts'n Goblins "
                 "and Pang cores",
         "short": "BSD-like, the notice below",
-        "url": "https://github.com/jotego/jtcores at 548b87b, folder modules/jtframe/hdl/cpu/t80",
+        "url": "https://github.com/jotego/jtcores at f81818b, folder modules/jtframe/hdl/cpu/t80",
         "match": r"^fpga/vendor/jtcores/modules/jtframe/hdl/cpu/t80/(T80|T80_ALU|T80_MCode|T80_Reg|"
                  r"T80s)\.vhd$",
         "licence": "BSD-like, three conditions, the notice below",
@@ -162,7 +162,7 @@ COMPONENTS = [
     {
         "name": "mc6809i, the 6809 core by Greg Miller, in jotego's copy",
         "short": "BSD-like, the notice below",
-        "url": "https://github.com/jotego/jtcores at 548b87b, modules/jtframe/hdl/cpu/mc6809i.v, "
+        "url": "https://github.com/jotego/jtcores at f81818b, modules/jtframe/hdl/cpu/mc6809i.v, "
                "jotego's changed copy of mc6809i.v from https://github.com/cavnex/mc6809",
         "match": r"^fpga/vendor/jtcores/modules/jtframe/hdl/cpu/mc6809i\.v$",
         "licence": "the standard BSD licence of the author's LICENSE.md, three clauses, the notice "
@@ -171,7 +171,7 @@ COMPONENTS = [
                 "at 17e94a6, documentation/LICENSE.md, copied beside the file as "
                 "mc6809i_LICENSE.md) offers the standard BSD licence or a binary-only variant. "
                 "game20k distributes the source and so uses the standard BSD licence. Changed "
-                "from jotego's copy: his later fix bd9fefa and an active-high reset, marked game20k.",
+                "from jotego's copy: an active-high reset, marked game20k.",
         "show": [("lines", "fpga/vendor/jtcores/modules/jtframe/hdl/cpu/mc6809i_LICENSE.md",
                   "Copyright (c) 2016, Greg Miller", "SOFTWARE, EVEN IF ADVISED")],
         "copyrights": True,
@@ -179,53 +179,52 @@ COMPONENTS = [
     {
         "name": "jt1942 and JTFRAME by Jose Tejada Gomez (jotego)",
         "short": "GPL-3.0-or-later",
-        "url": "https://github.com/jotego/jtcores at 548b87b, folders cores/1942/hdl, cores/gng/hdl "
+        "url": "https://github.com/jotego/jtcores at f81818b, folders cores/1942/hdl, cores/gng/hdl "
                "and modules/jtframe/hdl",
         # every file of these folders except the T80, which the component above claims first
         "match": r"^fpga/vendor/jtcores/(cores/(1942|gng)/hdl/[^/]+|modules/jtframe/hdl/.+)\.(v|vh|inc)$",
         "cores": ("g1942_hdmi",),
         "licence": "GPL-3.0-or-later, see the GPL text at the end",
-        "note": "jtframe_dual_ram.v writes in Gowin's normal mode, jt1942_obj.v declares a net "
-                "before its first use, jt1942_main.v, jt1942_sound.v and jt1942_game.v bring out "
-                "the CPU writes for the RAM mirror, jt1942_colmix.v, jt1942_video.v and "
-                "jt1942_game.v bring out the palette index, all marked game20k. The ROMs of 1942, its "
-                "PROMs included, come from the SD card at run time. The RAM modules read data "
-                "files only in simulation or through a SYN* parameter, which no instance sets.",
+        "note": "jt1942_main.v, jt1942_sound.v and jt1942_game.v bring out the CPU writes for "
+                "the RAM mirror, jt1942_colmix.v, jt1942_video.v and jt1942_game.v bring out the "
+                "palette index, all marked game20k. The ROMs of 1942, its PROMs included, come "
+                "from the SD card at run time. The RAM modules read data files only in simulation "
+                "or through a SYN* parameter, which no instance sets.",
         "show": [],
     },
     {
         "name": "jt1943 and JTFRAME by Jose Tejada Gomez (jotego)",
         "short": "GPL-3.0-or-later",
-        "url": "https://github.com/jotego/jtcores at 548b87b, folders cores/1943/hdl, cores/gng/hdl "
+        "url": "https://github.com/jotego/jtcores at f81818b, folders cores/1943/hdl, cores/gng/hdl "
                "and modules/jtframe/hdl",
         # every file of these folders except the T80, which a component above claims first
         "match": r"^fpga/vendor/jtcores/(cores/(1943|gng)/hdl/[^/]+|modules/jtframe/hdl/.+)\.(v|vh|inc)$",
         "cores": ("g1943_hdmi",),
         "licence": "GPL-3.0-or-later, see the GPL text at the end",
-        "note": "jtframe_dual_ram.v writes in Gowin's normal mode, jtgng_sound.v takes its reset on "
-                "the rising clock edge, jt1943_main.v and jt1943_game.v bring out the CPU writes "
-                "for the RAM mirror, jt1943_colmix.v, jt1943_video.v and jt1943_game.v bring out "
-                "the palette index, jt1943_game.v lets the sound CPU wait for its ROM, all marked "
-                "game20k. jt1943_security.v answers the protection check from a table, the program "
-                "of the protection MCU is not used. The ROMs of 1943, its PROMs included, come from "
-                "the SD card at run time. The RAM modules read data files only in simulation or "
-                "through a SYN* parameter, which no instance sets.",
+        "note": "jtgng_sound.v takes its reset on the rising clock edge, jt1943_main.v and "
+                "jt1943_game.v bring out the CPU writes for the RAM mirror, jt1943_colmix.v, "
+                "jt1943_video.v and jt1943_game.v bring out the palette index, jt1943_game.v lets "
+                "the sound CPU wait for its ROM, all marked game20k. jt1943_security.v answers the "
+                "protection check from a table, the program of the protection MCU is not used. "
+                "The ROMs of 1943, its PROMs included, come from the SD card at run time. The RAM "
+                "modules read data files only in simulation or through a SYN* parameter, which no "
+                "instance sets.",
         "show": [],
     },
     {
         "name": "jtgng and JTFRAME by Jose Tejada Gomez (jotego)",
         "short": "GPL-3.0-or-later",
-        "url": "https://github.com/jotego/jtcores at 548b87b, folders cores/gng/hdl and "
+        "url": "https://github.com/jotego/jtcores at f81818b, folders cores/gng/hdl and "
                "modules/jtframe/hdl",
         # every file of these folders except the T80 and mc6809i.v, which components above claim
         "match": r"^fpga/vendor/jtcores/(cores/gng/hdl/[^/]+|modules/jtframe/hdl/.+)\.(v|vh|inc)$",
         "cores": ("gng_hdmi",),
         "licence": "GPL-3.0-or-later, see the GPL text at the end",
-        "note": "jtframe_dual_ram.v writes in Gowin's normal mode, jtgng_sound.v takes its reset on "
-                "the rising clock edge, jtgng_game.v takes its clock enables from outside, "
-                "jtgng_main.v and jtgng_game.v bring out the CPU writes for the RAM mirror, "
+        "note": "jtgng_sound.v takes its reset on the rising clock edge, jtgng_main.v and "
+                "jtgng_game.v bring out the CPU writes for the RAM mirror, "
                 "jtgng_main.v and jtframe_sys6809.v give the CPU an active-high reset, all marked "
-                "game20k. The ROMs of Ghosts'n Goblins come from the SD card at run time. "
+                "game20k. jtframe_hd6309_arith.v carries no header, the repository's LICENSE is "
+                "GPL-3.0. The ROMs of Ghosts'n Goblins come from the SD card at run time. "
                 "The RAM modules read data files only in simulation or through a SYN* parameter, "
                 "which no instance sets.",
         "show": [],
@@ -233,7 +232,7 @@ COMPONENTS = [
     {
         "name": "jtpang and JTFRAME by Jose Tejada Gomez (jotego)",
         "short": "GPL-3.0-or-later",
-        "url": "https://github.com/jotego/jtcores at 548b87b, folders cores/pang/hdl and "
+        "url": "https://github.com/jotego/jtcores at f81818b, folders cores/pang/hdl and "
                "modules/jtframe/hdl",
         # every file of these folders except the T80, which a component above claims first
         "match": r"^fpga/vendor/jtcores/(cores/pang/hdl/[^/]+|modules/jtframe/hdl/.+)\.(v|vh|inc)$",
@@ -242,16 +241,15 @@ COMPONENTS = [
         "note": "jtpang_main.v takes the program decrypted ahead instead of through jtframe_kabuki, "
                 "leaves out a VRAM wait block that never stops the CPU and brings out the work RAM "
                 "for the RAM mirror, jtframe_z80wait.v keeps the CPU's clock enables a minimum "
-                "number of clocks apart, jtframe_dual_ram.v writes in Gowin's normal mode, all "
-                "marked game20k. The ROMs of Pang and Super Pang and the EEPROM content come from "
-                "the SD card at run time. The RAM modules read data files only in simulation or "
-                "through a SYN* parameter, which no instance sets.",
+                "number of clocks apart, all marked game20k. The ROMs of Pang and Super Pang and "
+                "the EEPROM content come from the SD card at run time. The RAM modules read data "
+                "files only in simulation or through a SYN* parameter, which no instance sets.",
         "show": [],
     },
     {
         "name": "JT12 by Jose Tejada Gomez (jotego)",
         "short": "GPL-3.0-or-later",
-        "url": "https://github.com/jotego/jt12 at efa4068, folder hdl",
+        "url": "https://github.com/jotego/jt12 at aad286d, folder hdl",
         "match": r"^fpga/vendor/jt12/hdl/(adpcm/(jt10_adpcm|jt10_adpcm_acc|jt10_adpcm_cnt|"
                  r"jt10_adpcm_div|jt10_adpcm_drvA|jt10_adpcm_drvB|jt10_adpcm_gain|jt10_adpcma_lut|"
                  r"jt10_adpcmb|jt10_adpcmb_cnt|jt10_adpcmb_gain|jt10_adpcmb_interpol)|jt03|jt03_acc|"
@@ -267,7 +265,7 @@ COMPONENTS = [
     {
         "name": "JT49 by Jose Tejada Gomez (jotego)",
         "short": "GPL-3.0-or-later",
-        "url": "https://github.com/jotego/jt49 at 6f1247f, folder hdl",
+        "url": "https://github.com/jotego/jt49 at 947e2e1, folder hdl",
         "match": r"^fpga/vendor/jt49/hdl/(jt49|jt49_bus|jt49_cen|jt49_div|jt49_eg|jt49_exp|"
                  r"jt49_noise)\.v$",
         "licence": "GPL-3.0-or-later, see the GPL text at the end",
@@ -289,7 +287,7 @@ COMPONENTS = [
     {
         "name": "JTOPL by Jose Tejada Gomez (jotego)",
         "short": "GPL-3.0-or-later",
-        "url": "https://github.com/jotego/jtopl at 7ac0c81, folder hdl",
+        "url": "https://github.com/jotego/jtopl at da13e94, folder hdl",
         "match": r"^fpga/vendor/jtopl/hdl/(jt2413|jtopl_acc|jtopl_div|jtopl_eg|"
                  r"jtopl_eg_cnt|jtopl_eg_comb|jtopl_eg_ctrl|jtopl_eg_final|jtopl_eg_pure|"
                  r"jtopl_eg_step|jtopl_exprom|jtopl_lfo|jtopl_logsin|jtopl_noise|jtopl_op|jtopl_pg|"
@@ -303,7 +301,7 @@ COMPONENTS = [
     {
         "name": "JT6295 by Jose Tejada Gomez (jotego)",
         "short": "GPL-3.0-or-later",
-        "url": "https://github.com/jotego/jt6295 at 7d76b0b, folder hdl",
+        "url": "https://github.com/jotego/jt6295 at f55e8e2, folder hdl",
         "match": r"^fpga/vendor/jt6295/hdl/(jt12_comb|jt12_interpol|jt6295|jt6295_acc|"
                  r"jt6295_adpcm|jt6295_ctrl|jt6295_rom|jt6295_serial|jt6295_sh_rst|"
                  r"jt6295_timing)\.v$",
@@ -314,10 +312,10 @@ COMPONENTS = [
     {
         "name": "JTEEPROM by Jose Tejada Gomez (jotego)",
         "short": "GPL-3.0-or-later",
-        "url": "https://github.com/jotego/jteeprom at 9c68ce8, folder hdl",
+        "url": "https://github.com/jotego/jtcores at f81818b, folder modules/jteeprom/hdl",
         "match": r"^fpga/vendor/jteeprom/hdl/(jt9346|jt9346_16b8b)\.v$",
         "licence": "GPL-3.0-or-later, see the GPL text at the end",
-        "note": "jt9346.v writes its RAM in Gowin's normal mode, marked game20k.",
+        "note": "Unchanged.",
         "show": [],
     },
     {
@@ -424,7 +422,7 @@ COMPONENTS = [
     {
         "name": "sector_dpram.v, output of the Gowin IP generator, via MiSTeryNano",
         "short": "generator output under Gowin's header",
-        "url": "https://github.com/MiSTle-Dev/MiSTeryNano at c8e4601, "
+        "url": "https://github.com/MiSTle-Dev/MiSTeryNano at a39e4a3, "
                "src/tang/nano20k/gowin_dpb/sector_dpram.v",
         "match": r"^fpga/common/src/mcu/sector_dpram\.v$",
         "licence": "no licence text, Gowin's copyright header, see the note",

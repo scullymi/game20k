@@ -56,8 +56,6 @@ wire [4:0] objcnt;
 wire       pxlcnt_lsb;
 wire       over;
 
-wire LHBL_eff;   // game20k: declared before its first use (Gowin EX3638), was below
-
 jt1942_objtiming u_timing(
     .rst         ( rst           ),
     .clk         ( clk           ),
@@ -78,7 +76,7 @@ jt1942_objtiming u_timing(
     .line        ( line          )
 );
 
-// game20k: wire LHBL_eff moved up, see the declarations above
+wire LHBL_eff;
 
 jt1942_objram u_ram(
     .rst            ( rst           ),

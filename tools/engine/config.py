@@ -210,7 +210,7 @@ class Platform:
     of the top that the build sets to it. flash_slots_parameter and flash_slot_bytes_parameter
     name the parameters that get the slot count and size of the board's flash. primitives are
     the vendor cells the sources instantiate, which the elaboration needs as empty modules
-    with their parameters."""
+    with their parameters. defines are macros the sources of every core see on this platform."""
 
     folder: Path
     top: str
@@ -223,6 +223,7 @@ class Platform:
     include: list[str]
     generate: list[Generate]
     clocks: list[Clock]
+    defines: list[str] = field(default_factory=list)
 
 
 def load_platform(path: Path) -> Platform:
@@ -235,10 +236,11 @@ def load_platform(path: Path) -> Platform:
         "flash_slots_parameter",
         "flash_slot_bytes_parameter",
         "primitives",
+        "defines",
     )
     s = root.table("sources").allow("files", "include")
     core_clock = p.get("core_clock", str)
-    return Platform(
+    platform = Platform(
         folder=path.parent,
         top=p.get("top", str),
         core_clock=core_clock,
@@ -250,7 +252,11 @@ def load_platform(path: Path) -> Platform:
         include=s.strings("include"),
         generate=_generate(root),
         clocks=_clocks(root, core_clock),
+        defines=p.strings("defines"),
     )
+    if not all(d.isidentifier() for d in platform.defines):
+        raise p.error("platform.defines must be macro names")
+    return platform
 
 
 @dataclass

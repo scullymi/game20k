@@ -3,7 +3,7 @@
 // Ghosts'n Goblins (game20k): global macros for the jtcores sources.
 //
 // JTFRAME passes these as tool-wide defines, read from cores/gng/cfg/macros.def
-// (jtcores 548b87b). Gowin has no define option in gw_sh, but it compiles all files
+// (jtcores f81818b). Gowin has no define option in gw_sh, but it compiles all files
 // as one unit, so this file goes FIRST in the file list. GnG is ROT0: no
 // JTFRAME_VERTICAL, and without JTFRAME_OSD_FLIP dip_flip is an output of the game.
 `define JTFRAME_MEMGEN            // game ports come from mem_ports.inc (src/inc)
